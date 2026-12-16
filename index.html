@@ -727,7 +727,7 @@
           </button>
           <button type="button" class="deliv-btn" data-deliv="quick" onclick="setDeliv('quick')">
             <strong>대구 퀵</strong>
-            <span>당일 · 착불</span>
+            <span>당일 · 퀵비 안내</span>
           </button>
         </div>
         <div class="deliv-note" id="delivNote">
@@ -1083,7 +1083,7 @@
     const dn = document.getElementById('delivNote');
     if (state.deliv === 'pickup') dn.textContent = '📍 매장 픽업: 대구 달서구 감삼남2길 101, 1층 헤이데이';
     else if (state.deliv === 'parcel') dn.textContent = '📦 택배 발송: 수령 희망일 1~2일 전 출고 (배송비 별도 안내)';
-    else dn.textContent = '🛵 대구 퀵: 당일 퀵 착불 발송 (거리에 따라 요금 상이)';
+    else dn.textContent = '🛵 대구 퀵: 거리에 따라 퀵비 계산 후 별도 안내드려요';
 
     // Cart rendering
     const cartEl = document.getElementById('cartList');
