@@ -545,7 +545,7 @@
     <div class="brand-sub">BUTTER SAND · DAEGU</div>
     <h1>헤이데이 답례품 주문서</h1>
     <p class="hero-sub">2구·3구·5구·9구 구성을 자유롭게 섞어서 담아보세요</p>
-    <span class="proto-pill">✨ 여러 구성 중복 담기 가능 · 최소 주문 10개</span>
+    <span class="proto-pill">✨ 여러 구성 중복 담기 가능 · 2·3구 최소 10개</span>
   </header>
 
   <div class="layout">
@@ -756,7 +756,7 @@
           <span class="amt" id="sumTotal">0원</span>
         </div>
         <div id="minWarn" style="display:none; margin-top:6px; font-size:12px; color:var(--warn); font-weight:600;">
-          ※ 답례품 최소 주문 수량은 총 10개부터예요!
+          ※ 2구·3구 주문 시에는 합산 10개부터 주문 가능해요! (5구·9구는 1개부터 가능)
         </div>
 
         <div style="margin-top:12px; padding:11px 12px; border-radius:10px; background:var(--surface-soft); border:1px solid var(--line); font-size:12.5px;">
@@ -779,7 +779,7 @@
 
 <div class="bottom-bar">
   <div class="bottom-price">
-    <small id="barMeta">0개 · 최소 10개</small>
+    <small id="barMeta">총 0개</small>
     <strong id="barTotal">0원</strong>
   </div>
   <button type="button" class="btn-primary" onclick="scrollToSummary()">주문 목록 · 보내기</button>
@@ -1082,6 +1082,7 @@
     }
 
     const totalQty = state.cart.reduce((s, it) => s + it.qty, 0);
+    const qty23 = state.cart.filter(it => it.size === 2 || it.size === 3).reduce((s, it) => s + it.qty, 0);
     const totalPrice = state.cart.reduce((s, it) => s + it.unitPrice * it.qty, 0);
 
     const needDate = document.getElementById('needDate').value || '-';
@@ -1096,9 +1097,10 @@
     document.getElementById('sumDeliv').textContent = delivLabel;
     document.getElementById('sumTotalQty').textContent = `${totalQty}개`;
     document.getElementById('sumTotal').textContent = fmtWon(totalPrice);
-    document.getElementById('minWarn').style.display = (totalQty > 0 && totalQty < 10) ? 'block' : 'none';
+    const needMin23 = (qty23 > 0 && qty23 < 10);
+    document.getElementById('minWarn').style.display = needMin23 ? 'block' : 'none';
 
-    document.getElementById('barMeta').textContent = `총 ${totalQty}개` + (totalQty < 10 ? ' (최소 10개)' : '');
+    document.getElementById('barMeta').textContent = `총 ${totalQty}개` + (needMin23 ? ' (2·3구 최소 10개)' : '');
     document.getElementById('barTotal').textContent = fmtWon(totalPrice);
     document.getElementById('orderTextBox').textContent = buildOrderText(totalQty, totalPrice);
   }
