@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>헤이데이 답례품 주문서</title>
+<meta name="description" content="2구·3구·5구·9구 답례품 실시간 견적 및 주문">
+<meta property="og:type" content="website">
+<meta property="og:title" content="헤이데이 답례품 주문서">
+<meta property="og:description" content="2구·3구·5구·9구 답례품 실시간 견적 및 주문">
+<meta property="og:site_name" content="헤이데이">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://hey-day-eun.github.io/box-lace.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="헤이데이 답례품 주문서">
+<meta name="twitter:description" content="2구·3구·5구·9구 답례품 실시간 견적 및 주문">
+<meta name="twitter:image" content="https://hey-day-eun.github.io/box-lace.jpg">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-soft: #F7F7F5;
+    --ink: #161616;
+    --ink-muted: #6B6862;
+    --accent: #161616;
+    --accent-deep: #161616;
+    --accent-soft: #F1F0EC;
+    --gold: #C89654;
+    --line: #E5E3DD;
+    --ok: #2B6B44;
+    --warn: #B53D32;
+    --shadow: 0 2px 12px rgba(22, 22, 22, 0.04);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 16px calc(130px + env(safe-area-inset-bottom));
+  }
+
+  header.hero {
+    text-align: center;
+    padding: 18px 16px 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+  .brand-eyebrow {
+    font-family: "Bodoni Moda", Georgia, serif;
+    letter-spacing: 0.14em;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+  .brand-sub {
+    font-family: "Bodoni Moda", Georgia, serif;
+    letter-spacing: 0.32em;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  h1 {
+    font-family: "Pretendard", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 10px 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .proto-pill {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 780px) {
+    .layout {
+      grid-template-columns: 1.45fr 1fr;
+      align-items: start;
+    }
+    .sticky-side {
+      position: sticky;
+      top: 18px;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .step-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .step-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--ink);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .step-hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 440px) {
+    .field-row { grid-template-columns: 1fr; }
+  }
+  label.lbl {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+  }
+  input[type="date"], input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  input:focus, select:focus { border-color: var(--ink); }
+
+  .seg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .seg-btn {
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 13px 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .seg-btn.active {
+    border-color: var(--ink);
+    background: var(--accent-soft);
+  }
+  .seg-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .seg-price {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    color: var(--ink);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+  .seg-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .flavor-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface-soft);
+    padding: 9px 12px;
+    border-radius: 11px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .flavor-status strong.ok { color: var(--ok); }
+  .flavor-status strong.need { color: var(--warn); }
+  .mini-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .flavor-list { display: grid; gap: 8px; }
+  .flavor-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+  .flavor-info { display: flex; align-items: center; gap: 10px; }
+  .flavor-dot { width: 12px; height: 12px; border-radius: 999px; flex-shrink: 0; }
+  .flavor-name { font-size: 14px; font-weight: 600; }
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .stepper button {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .stepper span {
+    font-family: "JetBrains Mono", monospace;
+    min-width: 18px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .fixed-flavor-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .photo-card {
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg);
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .photo-card.active {
+    border-color: var(--ink);
+    background: var(--accent-soft);
+  }
+  .photo-card img {
+    width: 100%;
+    height: 132px;
+    object-fit: cover;
+    display: block;
+    background: var(--surface-soft);
+  }
+  .photo-body { padding: 10px 10px 11px; }
+  .photo-title { font-size: 13.5px; font-weight: 700; display: block; }
+  .photo-meta { font-size: 12px; color: var(--ink-muted); font-weight: 600; margin-top: 2px; display: block; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip.active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .sticker-preview {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sticker-circle {
+    width: 86px;
+    height: 86px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #161616;
+    border: 1px solid #DDD9D0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .sticker-circle .s-names { font-size: 10px; font-weight: 700; line-height: 1.25; }
+  .sticker-circle .s-msg { font-size: 8.5px; color: #5C5852; margin-top: 2px; line-height: 1.2; word-break: keep-all; }
+
+  .qty-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .qty-bar input {
+    text-align: center;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: 16px;
+    max-width: 90px;
+  }
+
+  .add-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .added-flash {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ok);
+    display: none;
+  }
+  .added-flash.show { display: block; }
+
+  /* Cart items */
+  .cart-list { display: grid; gap: 10px; margin-bottom: 12px; }
+  .cart-item {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 12px;
+    background: var(--surface-soft);
+  }
+  .cart-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .cart-title { font-size: 14px; font-weight: 700; }
+  .cart-meta { font-size: 12px; color: var(--ink-muted); margin-top: 3px; word-break: keep-all; }
+  .cart-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .cart-sub { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 14px; }
+  .del-btn {
+    border: none;
+    background: transparent;
+    color: var(--warn);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+
+  .deliv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .deliv-btn {
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 11px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .deliv-btn.active { border-color: var(--ink); background: var(--accent-soft); }
+  .deliv-btn strong { display: block; font-size: 13.5px; }
+  .deliv-btn span { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+  .deliv-note {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    padding: 10px 12px;
+    border-radius: 11px;
+  }
+
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+    gap: 12px;
+  }
+  .receipt-row:last-of-type { border-bottom: none; }
+  .receipt-row span:first-child { color: var(--ink-muted); flex-shrink: 0; }
+  .receipt-row strong { text-align: right; word-break: keep-all; }
+  .receipt-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px solid var(--ink);
+  }
+  .receipt-total .amt {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .action-stack { display: grid; gap: 8px; margin-top: 14px; }
+  .btn-primary {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+  }
+  .btn-secondary {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+  }
+  .copy-notice {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ok);
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .copy-notice.warn { color: var(--warn); }
+
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 50;
+  }
+  @media (min-width: 780px) { .bottom-bar { display: none; } }
+  .bottom-price small { display: block; font-size: 11px; color: var(--ink-muted); }
+  .bottom-price strong { font-family: "JetBrains Mono", monospace; font-size: 19px; }
+  .bottom-bar .btn-primary { width: auto; padding: 12px 18px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand-eyebrow">HEYDAY</div>
+    <div class="brand-sub">BUTTER SAND · DAEGU</div>
+    <h1>헤이데이 답례품 주문서</h1>
+    <p class="hero-sub">2구·3구·5구·9구 구성을 자유롭게 섞어서 담아보세요</p>
+    <span class="proto-pill">✨ 여러 구성 중복 담기 가능 · 최소 주문 10개</span>
+  </header>
+
+  <div class="layout">
+    <div class="main-col">
+      <!-- 1. 날짜 -->
+      <section class="card">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">01</span> 필요한 날짜</h2>
+          <span class="step-hint">수령·행사일 기준</span>
+        </div>
+        <div class="field-row">
+          <div>
+            <label class="lbl" for="needDate">수령 희망일</label>
+            <input type="date" id="needDate">
+          </div>
+          <div>
+            <label class="lbl" for="needTime">희망 시간대</label>
+            <select id="needTime">
+              <option value="오전 (10:00~12:00)">오전 (10:00~12:00)</option>
+              <option value="낮 (12:00~15:00)">낮 (12:00~15:00)</option>
+              <option value="오후 (15:00~18:00)">오후 (15:00~18:00)</option>
+              <option value="시간 협의">시간 협의</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 구성 선택 -->
+      <section class="card">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">02</span> 구성 선택</h2>
+          <span class="step-hint">구성별로 담아주세요</span>
+        </div>
+        <div class="seg-grid">
+          <button type="button" class="seg-btn active" data-size="2" onclick="setSize(2)">
+            <span class="seg-name">2구</span>
+            <span class="seg-price">4,500원</span>
+            <span class="seg-sub">맛 자유 선택</span>
+          </button>
+          <button type="button" class="seg-btn" data-size="3" onclick="setSize(3)">
+            <span class="seg-name">3구</span>
+            <span class="seg-price">6,500원</span>
+            <span class="seg-sub">맛 자유 선택</span>
+          </button>
+          <button type="button" class="seg-btn" data-size="5" onclick="setSize(5)">
+            <span class="seg-name">5구 (혼합)</span>
+            <span class="seg-price">12,000원</span>
+            <span class="seg-sub">5가지 맛 전부 각 1개</span>
+          </button>
+          <button type="button" class="seg-btn" data-size="9" onclick="setSize(9)">
+            <span class="seg-name">9구 (혼합)</span>
+            <span class="seg-price">19,000원</span>
+            <span class="seg-sub">카라멜·무화과·땅콩 3개씩</span>
+          </button>
+        </div>
+
+        <!-- 맛 선택 / 고정 안내 -->
+        <div style="margin-top:16px;">
+          <label class="lbl">맛 구성</label>
+          <div id="customFlavorWrap">
+            <div class="flavor-status">
+              <span id="flavorStatusText">2구 중 <strong>2개</strong> 선택됨</span>
+              <button type="button" class="mini-btn" onclick="autoFillFlavors()">추천 조합 채우기</button>
+            </div>
+            <div class="flavor-list" id="flavorList"></div>
+          </div>
+          <div id="fixedFlavorWrap" class="fixed-flavor-box" style="display:none;"></div>
+        </div>
+
+        <!-- 박스 선택 (2구/3구일 때만) -->
+        <div id="boxSectionWrap" style="margin-top:16px;">
+          <label class="lbl">박스 선택</label>
+          <div class="photo-grid">
+            <button type="button" class="photo-card active" data-box="kraft" onclick="setBox('kraft')">
+              <img id="kraftBoxImg" src="sticker-b.jpg" alt="크라프트 박스">
+              <div class="photo-body">
+                <span class="photo-title" id="kraftBoxTitle">크라프트 박스 (2구)</span>
+                <span class="photo-meta">추가금 없음 (+0원)</span>
+              </div>
+            </button>
+            <button type="button" class="photo-card" data-box="lace" onclick="setBox('lace')">
+              <img src="box-lace.jpg" alt="화이트 레이스 박스">
+              <div class="photo-body">
+                <span class="photo-title">화이트 레이스 박스</span>
+                <span class="photo-meta">+300원 / 개 (2·3구 공용)</span>
+              </div>
+            </button>
+          </div>
+          <div style="margin-top:12px;">
+            <label class="lbl">리본 선택</label>
+            <div class="chip-row">
+              <button type="button" class="chip active" data-ribbon="아이보리 쉬폰 리본" onclick="setRibbon(this)">아이보리 쉬폰 리본</button>
+              <button type="button" class="chip" data-ribbon="화이트 리본" onclick="setRibbon(this)">화이트 리본</button>
+              <button type="button" class="chip" data-ribbon="리본 없음" onclick="setRibbon(this)">리본 없음</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 담을 수량 + 담기 버튼 -->
+        <div style="margin-top:16px;">
+          <label class="lbl" for="itemQtyInput">이 구성 수량 (개)</label>
+          <div class="qty-bar">
+            <button type="button" class="mini-btn" onclick="addItemQty(-5)">-5</button>
+            <button type="button" class="mini-btn" onclick="addItemQty(-1)">-1</button>
+            <input type="number" id="itemQtyInput" min="1" value="10">
+            <button type="button" class="mini-btn" onclick="addItemQty(1)">+1</button>
+            <button type="button" class="mini-btn" onclick="addItemQty(5)">+5</button>
+            <button type="button" class="mini-btn" onclick="addItemQty(10)">+10</button>
+          </div>
+          <button type="button" class="add-btn" onclick="addToCart()">+ 주문 목록에 담기</button>
+          <div class="added-flash" id="addedFlash">주문 목록에 담았어요! 다른 구성도 이어서 담을 수 있어요 ✓</div>
+        </div>
+      </section>
+
+      <!-- 3. 스티커 -->
+      <section class="card">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">03</span> 스티커 선택</h2>
+          <span class="step-hint">추가금 없음 · 2종류</span>
+        </div>
+        <div class="photo-grid">
+          <button type="button" class="photo-card active" data-sticker="A" onclick="setSticker('A')">
+            <img src="box-lace.jpg" alt="스티커 A 클래식">
+            <div class="photo-body">
+              <span class="photo-title">스티커 A · 클래식</span>
+              <span class="photo-meta">라인 일러스트 · +0원</span>
+            </div>
+          </button>
+          <button type="button" class="photo-card" data-sticker="B" onclick="setSticker('B')">
+            <img src="sticker-b.jpg" alt="스티커 B 하이라이트">
+            <div class="photo-body">
+              <span class="photo-title">스티커 B · 컬러 하이라이트</span>
+              <span class="photo-meta">이름 포인트 · +0원</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="field-row" style="margin-top:12px;">
+          <div>
+            <label class="lbl" for="stickerNames">스티커 이름 (생략 가능)</label>
+            <input type="text" id="stickerNames" placeholder="생략 가능 · 예: 동현 ♡ 영은" oninput="saveAndRender()">
+          </div>
+          <div>
+            <label class="lbl" for="stickerDate">스티커 날짜 (생략 가능)</label>
+            <input type="text" id="stickerDate" placeholder="생략 가능 · 예: 2026. 12. 25" oninput="saveAndRender()">
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label class="lbl" for="stickerMsg">감사 문구</label>
+          <input type="text" id="stickerMsg" value="축하해주셔서 감사합니다. 행복하게 잘 살겠습니다!" oninput="saveAndRender()">
+        </div>
+
+        <div class="sticker-preview">
+          <div class="sticker-circle">
+            <div style="font-size:15px;" id="stickerIcon">🤵🏻👰🏻</div>
+            <div class="s-names" id="prevNames">동현 ♡ 영은</div>
+            <div class="s-msg" id="prevDate" style="display:none;"></div>
+            <div class="s-msg" id="prevMsg">축하해주셔서 감사합니다. 행복하게 잘 살겠습니다!</div>
+          </div>
+          <div style="font-size:12.5px; color:var(--ink-muted);">
+            선택하신 <strong id="prevType" style="color:var(--ink);">스티커 A (클래식)</strong> 도안에 문구를 넣어 인쇄해 드려요. (이름·날짜는 비워 두셔도 돼요)
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 수령 방법 -->
+      <section class="card">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">04</span> 수령 방법</h2>
+        </div>
+        <div class="deliv-grid">
+          <button type="button" class="deliv-btn active" data-deliv="pickup" onclick="setDeliv('pickup')">
+            <strong>매장 픽업</strong>
+            <span>무료 · 감삼동</span>
+          </button>
+          <button type="button" class="deliv-btn" data-deliv="parcel" onclick="setDeliv('parcel')">
+            <strong>택배 발송</strong>
+            <span>배송비 별도</span>
+          </button>
+          <button type="button" class="deliv-btn" data-deliv="quick" onclick="setDeliv('quick')">
+            <strong>대구 퀵</strong>
+            <span>당일 · 착불</span>
+          </button>
+        </div>
+        <div class="deliv-note" id="delivNote">
+          📍 매장 픽업: 대구 달서구 감삼남2길 101, 1층 헤이데이
+        </div>
+      </section>
+    </div>
+
+    <!-- Right sticky summary -->
+    <aside class="sticky-side">
+      <section class="card" id="summaryCard">
+        <div class="step-head">
+          <h2 class="step-title">🧾 담은 주문 목록</h2>
+          <span class="step-hint" id="cartCountHint">0개 담김</span>
+        </div>
+
+        <div class="cart-list" id="cartList"></div>
+
+        <div class="receipt-row"><span>수령 희망일</span><strong id="sumDate">-</strong></div>
+        <div class="receipt-row"><span>스티커</span><strong id="sumSticker">스티커 A</strong></div>
+        <div class="receipt-row"><span>수령 방법</span><strong id="sumDeliv">매장 픽업</strong></div>
+        <div class="receipt-row"><span>총 수량</span><strong id="sumTotalQty">0개</strong></div>
+
+        <div class="receipt-total">
+          <span>총 예상 금액</span>
+          <span class="amt" id="sumTotal">0원</span>
+        </div>
+        <div id="minWarn" style="display:none; margin-top:6px; font-size:12px; color:var(--warn); font-weight:600;">
+          ※ 답례품 최소 주문 수량은 총 10개부터예요!
+        </div>
+
+        <div style="margin-top:12px; padding:11px 12px; border-radius:10px; background:var(--surface-soft); border:1px solid var(--line); font-size:12.5px;">
+          <div style="font-weight:700; margin-bottom:2px;">🏦 입금 계좌 안내</div>
+          <div style="font-family:'JetBrains Mono', monospace; font-weight:600;">카카오뱅크 3333-37-3001540</div>
+          <div style="color:var(--ink-muted); font-size:12px;">예금주: 박영은(헤이데이)</div>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" class="btn-primary" style="background:#FEE500; color:#191919; border-color:#FEE500;" onclick="copyAndKakao()">1. 주문 내역 복사 + 카톡 보내기 💬</button>
+          <div class="copy-notice" id="copyNotice" style="display:none;"></div>
+          <a class="btn-primary" id="kakaoFallback" style="display:none; background:#FEE500; color:#191919; border-color:#FEE500;" href="https://pf.kakao.com/_BZReG/chat" target="_blank" rel="noopener">카톡 채팅창 열기 💬</a>
+          <button type="button" class="btn-secondary" onclick="toggleOrderText(true)">자동 복사가 안 되면 아래 내역을 길게 눌러 복사해 주세요</button>
+          <pre id="orderTextBox" style="display:none; margin:0; padding:12px; border-radius:12px; background:var(--bg); border:1px solid var(--line); font-family:inherit; font-size:12.5px; white-space:pre-wrap; word-break:keep-all; user-select:text; -webkit-user-select:text;"></pre>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-price">
+    <small id="barMeta">0개 · 최소 10개</small>
+    <strong id="barTotal">0원</strong>
+  </div>
+  <button type="button" class="btn-primary" onclick="scrollToSummary()">주문 목록 · 보내기</button>
+</div>
+
+<script>
+  const FLAVORS = [
+    { id: 'caramel', name: '카라멜', color: '#C68B4B' },
+    { id: 'fig', name: '무화과', color: '#9E5B68' },
+    { id: 'peanut', name: '땅콩', color: '#D4A857' },
+    { id: 'apple', name: '사과', color: '#C85A4A' },
+    { id: 'choco', name: '초코', color: '#4E342E' }
+  ];
+
+  const DEFAULT_MSG_A = '축하해주셔서 감사합니다. 행복하게 잘 살겠습니다!';
+  const DEFAULT_MSG_B = '축하해주셔서 감사합니다!';
+
+  let state = {
+    size: 2,
+    flavors: { caramel: 1, fig: 0, peanut: 0, apple: 0, choco: 1 },
+    box: 'kraft',
+    ribbon: '아이보리 쉬폰 리본',
+    sticker: 'A',
+    deliv: 'pickup',
+    cart: []
+  };
+
+  function init() {
+    const d = new Date();
+    d.setDate(d.getDate() + 7);
+    const iso = d.toISOString().slice(0, 10);
+
+    document.getElementById('needDate').value = localStorage.getItem('hd_date') || iso;
+    document.getElementById('needTime').value = localStorage.getItem('hd_time') || '오전 (10:00~12:00)';
+    document.getElementById('stickerNames').value = localStorage.getItem('hd_names') || '';
+    document.getElementById('stickerDate').value = localStorage.getItem('hd_sdate') || '';
+
+    state.sticker = localStorage.getItem('hd_sticker') || 'A';
+    document.getElementById('stickerMsg').value = localStorage.getItem('hd_smsg') || (state.sticker === 'A' ? DEFAULT_MSG_A : DEFAULT_MSG_B);
+
+    const savedSize = parseInt(localStorage.getItem('hd_size') || '2', 10);
+    state.size = [2, 3, 5, 9].includes(savedSize) ? savedSize : 2;
+
+    try {
+      const sf = localStorage.getItem('hd_flavors');
+      if (sf) state.flavors = JSON.parse(sf);
+    } catch (e) {}
+
+    state.box = localStorage.getItem('hd_box') || 'kraft';
+    state.ribbon = localStorage.getItem('hd_ribbon') || '아이보리 쉬폰 리본';
+    state.deliv = localStorage.getItem('hd_deliv') || 'pickup';
+
+    try {
+      const sc = localStorage.getItem('hd_cart');
+      if (sc) state.cart = JSON.parse(sc);
+    } catch (e) {}
+
+    if (!Array.isArray(state.cart) || state.cart.length === 0) {
+      state.cart = [{
+        size: 2,
+        unitPrice: 4500,
+        qty: 10,
+        desc: '카라멜 1, 초코 1 · 크라프트(+0원) · 아이보리 쉬폰 리본'
+      }];
+      localStorage.setItem('hd_cart', JSON.stringify(state.cart));
+    }
+
+    document.getElementById('needDate').addEventListener('change', saveAndRender);
+    document.getElementById('needTime').addEventListener('change', saveAndRender);
+    syncUI();
+  }
+
+  function setSize(sz) {
+    state.size = sz;
+    localStorage.setItem('hd_size', String(sz));
+    if ((sz === 2 || sz === 3) && flavorSum() !== sz) autoFillFlavors();
+    else syncUI();
+  }
+
+  function flavorSum() {
+    return Object.values(state.flavors).reduce((a, b) => a + b, 0);
+  }
+
+  function changeFlavor(id, delta) {
+    const cur = state.flavors[id] || 0;
+    const next = cur + delta;
+    if (next < 0) return;
+    if (delta > 0 && flavorSum() >= state.size) return;
+    state.flavors[id] = next;
+    localStorage.setItem('hd_flavors', JSON.stringify(state.flavors));
+    syncUI();
+  }
+
+  function autoFillFlavors() {
+    if (state.size === 2) state.flavors = { caramel: 1, fig: 0, peanut: 0, apple: 0, choco: 1 };
+    else state.flavors = { caramel: 1, fig: 1, peanut: 0, apple: 0, choco: 1 };
+    localStorage.setItem('hd_flavors', JSON.stringify(state.flavors));
+    syncUI();
+  }
+
+  function setBox(b) {
+    state.box = b;
+    localStorage.setItem('hd_box', b);
+    syncUI();
+  }
+
+  function setRibbon(btn) {
+    state.ribbon = btn.dataset.ribbon;
+    localStorage.setItem('hd_ribbon', state.ribbon);
+    syncUI();
+  }
+
+  function setSticker(s) {
+    const prevDefault = state.sticker === 'A' ? DEFAULT_MSG_A : DEFAULT_MSG_B;
+    const nextDefault = s === 'A' ? DEFAULT_MSG_A : DEFAULT_MSG_B;
+    const msgEl = document.getElementById('stickerMsg');
+    const curVal = msgEl.value.trim();
+    if (!curVal || curVal === prevDefault || curVal === DEFAULT_MSG_A || curVal === DEFAULT_MSG_B) {
+      msgEl.value = nextDefault;
+      localStorage.setItem('hd_smsg', nextDefault);
+    }
+    state.sticker = s;
+    localStorage.setItem('hd_sticker', s);
+    syncUI();
+  }
+
+  function setDeliv(d) {
+    state.deliv = d;
+    localStorage.setItem('hd_deliv', d);
+    syncUI();
+  }
+
+  function addItemQty(delta) {
+    const el = document.getElementById('itemQtyInput');
+    const v = Math.max(1, (parseInt(el.value || '1', 10) || 1) + delta);
+    el.value = v;
+  }
+
+  function addToCart() {
+    const qty = Math.max(1, parseInt(document.getElementById('itemQtyInput').value || '1', 10) || 1);
+    let unitPrice = 4500;
+    let desc = '';
+
+    if (state.size === 2 || state.size === 3) {
+      const base = state.size === 2 ? 4500 : 6500;
+      const boxAdd = state.box === 'lace' ? 300 : 0;
+      unitPrice = base + boxAdd;
+      const flavorSummary = FLAVORS
+        .filter(f => (state.flavors[f.id] || 0) > 0)
+        .map(f => `${f.name} ${state.flavors[f.id]}`)
+        .join(', ') || '맛 미선택';
+      const boxLabel = state.box === 'kraft' ? '크라프트(+0원)' : '화이트 레이스(+300원)';
+      desc = `${flavorSummary} · ${boxLabel} · ${state.ribbon}`;
+    } else if (state.size === 5) {
+      unitPrice = 12000;
+      desc = '혼합 (카라멜·무화과·땅콩·사과·초코 각 1개)';
+    } else {
+      unitPrice = 19000;
+      desc = '혼합 (카라멜 3 · 무화과 3 · 땅콩 3 고정)';
+    }
+
+    const existing = state.cart.find(it => it.size === state.size && it.unitPrice === unitPrice && it.desc === desc);
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      state.cart.push({ size: state.size, unitPrice, qty, desc });
+    }
+    localStorage.setItem('hd_cart', JSON.stringify(state.cart));
+    syncUI();
+
+    const flash = document.getElementById('addedFlash');
+    flash.classList.add('show');
+    setTimeout(() => flash.classList.remove('show'), 2200);
+  }
+
+  function changeCartQty(idx, delta) {
+    if (!state.cart[idx]) return;
+    const next = state.cart[idx].qty + delta;
+    if (next <= 0) state.cart.splice(idx, 1);
+    else state.cart[idx].qty = next;
+    localStorage.setItem('hd_cart', JSON.stringify(state.cart));
+    syncUI();
+  }
+
+  function removeCartItem(idx) {
+    state.cart.splice(idx, 1);
+    localStorage.setItem('hd_cart', JSON.stringify(state.cart));
+    syncUI();
+  }
+
+  function saveAndRender() {
+    localStorage.setItem('hd_date', document.getElementById('needDate').value);
+    localStorage.setItem('hd_time', document.getElementById('needTime').value);
+    localStorage.setItem('hd_names', document.getElementById('stickerNames').value);
+    localStorage.setItem('hd_sdate', document.getElementById('stickerDate').value);
+    localStorage.setItem('hd_smsg', document.getElementById('stickerMsg').value);
+    syncUI();
+  }
+
+  function fmtWon(n) {
+    return n.toLocaleString('ko-KR') + '원';
+  }
+
+  function syncUI() {
+    document.querySelectorAll('.seg-btn').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.size) === state.size);
+    });
+
+    const isCustom = (state.size === 2 || state.size === 3);
+    document.getElementById('customFlavorWrap').style.display = isCustom ? 'block' : 'none';
+    document.getElementById('fixedFlavorWrap').style.display = isCustom ? 'none' : 'block';
+    document.getElementById('boxSectionWrap').style.display = isCustom ? 'block' : 'none';
+
+    if (isCustom) {
+      const fl = document.getElementById('flavorList');
+      fl.innerHTML = FLAVORS.map(f => {
+        const cnt = state.flavors[f.id] || 0;
+        return `
+          <div class="flavor-item">
+            <div class="flavor-info">
+              <span class="flavor-dot" style="background:${f.color};"></span>
+              <span class="flavor-name">${f.name}</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeFlavor('${f.id}', -1)">-</button>
+              <span>${cnt}</span>
+              <button type="button" onclick="changeFlavor('${f.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const totalF = flavorSum();
+      const fs = document.getElementById('flavorStatusText');
+      if (totalF === state.size) {
+        fs.innerHTML = `${state.size}구 중 <strong class="ok">${totalF}개 선택 완료 ✓</strong>`;
+      } else {
+        fs.innerHTML = `${state.size}구 중 <strong class="need">${totalF}개 선택됨 (${state.size - totalF}개 더 골라주세요)</strong>`;
+      }
+
+      document.querySelectorAll('[data-box]').forEach(b => {
+        b.classList.toggle('active', b.dataset.box === state.box);
+      });
+      const kraftImg = document.getElementById('kraftBoxImg');
+      const kraftTitle = document.getElementById('kraftBoxTitle');
+      if (state.size === 2) {
+        kraftImg.src = 'sticker-b.jpg';
+        kraftTitle.textContent = '크라프트 박스 (2구)';
+      } else {
+        kraftImg.src = 'box-kraft.jpg';
+        kraftTitle.textContent = '크라프트 박스 (3구)';
+      }
+
+      document.querySelectorAll('[data-ribbon]').forEach(b => {
+        b.classList.toggle('active', b.dataset.ribbon === state.ribbon);
+      });
+    } else if (state.size === 5) {
+      document.getElementById('fixedFlavorWrap').innerHTML = '<strong>5구 혼합 (변경 불가)</strong><br>카라멜 · 무화과 · 땅콩 · 사과 · 초코 5가지 맛이 각 1개씩 모두 들어가요.';
+    } else {
+      document.getElementById('fixedFlavorWrap').innerHTML = '<strong>9구 혼합 (변경 불가)</strong><br>카라멜 3개 · 무화과 3개 · 땅콩 3개 구성으로 들어가요.';
+    }
+
+    // Sticker
+    document.querySelectorAll('[data-sticker]').forEach(b => {
+      b.classList.toggle('active', b.dataset.sticker === state.sticker);
+    });
+    const sNames = document.getElementById('stickerNames').value.trim();
+    const sDate = document.getElementById('stickerDate').value.trim();
+    const defaultMsg = state.sticker === 'A' ? DEFAULT_MSG_A : DEFAULT_MSG_B;
+    const sMsg = document.getElementById('stickerMsg').value.trim() || defaultMsg;
+    document.getElementById('prevNames').textContent = sNames || '동현 ♡ 영은';
+    const prevDateEl = document.getElementById('prevDate');
+    prevDateEl.textContent = sDate;
+    prevDateEl.style.display = sDate ? 'block' : 'none';
+    document.getElementById('prevMsg').textContent = sMsg;
+    document.getElementById('stickerIcon').textContent = state.sticker === 'A' ? '🤵🏻👰🏻' : '💐💍';
+    document.getElementById('prevType').textContent = state.sticker === 'A' ? '스티커 A (클래식)' : '스티커 B (컬러 하이라이트)';
+
+    // Delivery
+    document.querySelectorAll('[data-deliv]').forEach(b => {
+      b.classList.toggle('active', b.dataset.deliv === state.deliv);
+    });
+    const dn = document.getElementById('delivNote');
+    if (state.deliv === 'pickup') dn.textContent = '📍 매장 픽업: 대구 달서구 감삼남2길 101, 1층 헤이데이';
+    else if (state.deliv === 'parcel') dn.textContent = '📦 택배 발송: 수령 희망일 1~2일 전 출고 (배송비 별도 안내)';
+    else dn.textContent = '🛵 대구 퀵: 당일 퀵 착불 발송 (거리에 따라 요금 상이)';
+
+    // Cart rendering
+    const cartEl = document.getElementById('cartList');
+    if (state.cart.length === 0) {
+      cartEl.innerHTML = '<div style="font-size:13px; color:var(--ink-muted); padding:10px; text-align:center; background:var(--surface-soft); border-radius:10px;">아직 담긴 구성이 없어요. 왼쪽에서 <strong>+ 주문 목록에 담기</strong>를 눌러주세요!</div>';
+    } else {
+      cartEl.innerHTML = state.cart.map((it, idx) => `
+        <div class="cart-item">
+          <div class="cart-top">
+            <span class="cart-title">${it.size}구 · 개당 ${fmtWon(it.unitPrice)}</span>
+            <button type="button" class="del-btn" onclick="removeCartItem(${idx})">삭제</button>
+          </div>
+          <div class="cart-meta">${it.desc}</div>
+          <div class="cart-bottom">
+            <div class="stepper">
+              <button type="button" onclick="changeCartQty(${idx}, -1)">-</button>
+              <span>${it.qty}</span>
+              <button type="button" onclick="changeCartQty(${idx}, 1)">+</button>
+            </div>
+            <span class="cart-sub">${fmtWon(it.unitPrice * it.qty)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const totalQty = state.cart.reduce((s, it) => s + it.qty, 0);
+    const totalPrice = state.cart.reduce((s, it) => s + it.unitPrice * it.qty, 0);
+
+    const needDate = document.getElementById('needDate').value || '-';
+    const needTime = document.getElementById('needTime').value;
+    const delivLabel = state.deliv === 'pickup' ? '매장 픽업' : state.deliv === 'parcel' ? '택배 발송' : '대구 퀵';
+    const stickerParts = [sNames || '이름 생략'];
+    if (sDate) stickerParts.push(sDate);
+
+    document.getElementById('cartCountHint').textContent = `${totalQty}개 담김`;
+    document.getElementById('sumDate').textContent = `${needDate} · ${needTime}`;
+    document.getElementById('sumSticker').textContent = `${state.sticker === 'A' ? '스티커 A' : '스티커 B'} · ${stickerParts.join(' / ')}`;
+    document.getElementById('sumDeliv').textContent = delivLabel;
+    document.getElementById('sumTotalQty').textContent = `${totalQty}개`;
+    document.getElementById('sumTotal').textContent = fmtWon(totalPrice);
+    document.getElementById('minWarn').style.display = (totalQty > 0 && totalQty < 10) ? 'block' : 'none';
+
+    document.getElementById('barMeta').textContent = `총 ${totalQty}개` + (totalQty < 10 ? ' (최소 10개)' : '');
+    document.getElementById('barTotal').textContent = fmtWon(totalPrice);
+    document.getElementById('orderTextBox').textContent = buildOrderText(totalQty, totalPrice);
+  }
+
+  function scrollToSummary() {
+    document.getElementById('summaryCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function buildOrderText(totalQty, totalPrice) {
+    const needDate = document.getElementById('needDate').value || '-';
+    const needTime = document.getElementById('needTime').value;
+    const delivLabel = state.deliv === 'pickup' ? '매장 픽업' : state.deliv === 'parcel' ? '택배 발송' : '대구 퀵';
+    const sNames = document.getElementById('stickerNames').value.trim() || '생략';
+    const sDate = document.getElementById('stickerDate').value.trim() || '생략';
+    const defaultMsg = state.sticker === 'A' ? DEFAULT_MSG_A : DEFAULT_MSG_B;
+    const sMsg = document.getElementById('stickerMsg').value.trim() || defaultMsg;
+
+    const lines = state.cart.map((it, i) => `  ${i + 1}) ${it.size}구 ${it.qty}개 (${fmtWon(it.unitPrice * it.qty)}) - ${it.desc}`).join('\n') || '  (담긴 구성 없음)';
+
+    return `[헤이데이 답례품 주문 견적]\n• 수령일: ${needDate} (${needTime})\n• 주문 구성 (총 ${totalQty}개):\n${lines}\n• 스티커: ${state.sticker}타입 (이름: ${sNames} / 날짜: ${sDate} / 문구: ${sMsg})\n• 수령방법: ${delivLabel}\n• 총 예상금액: ${fmtWon(totalPrice)}\n• 입금계좌: 카카오뱅크 3333-37-3001540 박영은(헤이데이)`;
+  }
+
+  const KAKAO_CHAT_URL = 'https://pf.kakao.com/_BZReG/chat';
+
+  function toggleOrderText(force) {
+    const box = document.getElementById('orderTextBox');
+    const show = (force === true) ? true : (box.style.display === 'none');
+    box.style.display = show ? 'block' : 'none';
+  }
+
+  function showCopyNotice(msg, isWarn) {
+    const el = document.getElementById('copyNotice');
+    el.textContent = msg;
+    el.className = isWarn ? 'copy-notice warn' : 'copy-notice';
+    el.style.display = 'block';
+  }
+
+  function legacyCopy(text) {
+    let ok = false;
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function openKakaoChat() {
+    let win = null;
+    try { win = window.open(KAKAO_CHAT_URL, '_blank', 'noopener'); } catch (e) { win = null; }
+    if (!win) {
+      // 인앱 브라우저 등에서 새 창이 막히면 직접 누를 수 있는 링크를 보여준다
+      document.getElementById('kakaoFallback').style.display = 'block';
+    }
+  }
+
+  async function copyAndKakao() {
+    const totalQty = state.cart.reduce((s, it) => s + it.qty, 0);
+    const totalPrice = state.cart.reduce((s, it) => s + it.unitPrice * it.qty, 0);
+    const text = buildOrderText(totalQty, totalPrice);
+    const box = document.getElementById('orderTextBox');
+    box.textContent = text;
+
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (e) {
+      copied = false;
+    }
+    if (!copied) copied = legacyCopy(text);
+
+    if (copied) {
+      showCopyNotice('주문 내역이 복사되었어요! 열리는 카톡 채팅창에 붙여넣기 해주세요.', false);
+    } else {
+      showCopyNotice('자동 복사가 안 되었어요. 아래 내역을 길게 눌러 복사한 뒤 카톡 채팅창에 붙여넣어 주세요.', true);
+      box.style.display = 'block';
+    }
+
+    openKakaoChat();
+  }
+
+  init();
+</script>
+</body>
+</html>
