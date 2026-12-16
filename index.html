@@ -777,8 +777,8 @@
           <span>총 예상 금액</span>
           <span class="amt" id="sumTotal">0원</span>
         </div>
-        <div id="minWarn" style="display:none; margin-top:6px; font-size:12px; color:var(--warn); font-weight:600;">
-          ※ 2구·3구 주문 시에는 합산 10개부터 주문 가능해요! (5구·9구는 1개부터 가능)
+        <div id="minWarn" style="display:none; margin-top:6px; font-size:12px; color:var(--warn); font-weight:600; line-height:1.45;">
+          ※ 2구·3구 주문 시에는 합산 10개부터 주문 가능해요!<br>(5구·9구는 1개부터 가능)
         </div>
 
         <div style="margin-top:12px; padding:11px 12px; border-radius:10px; background:var(--surface-soft); border:1px solid var(--line); font-size:12.5px;">
@@ -791,7 +791,7 @@
           <button type="button" id="sendKakaoBtn" class="btn-primary" style="background:#FEE500; color:#191919; border-color:#FEE500;" onclick="copyAndKakao()">1. 주문 내역 복사 + 카톡 보내기 💬</button>
           <div class="copy-notice" id="copyNotice" style="display:none;"></div>
           <a class="btn-primary" id="kakaoFallback" style="display:none; background:#FEE500; color:#191919; border-color:#FEE500;" href="https://pf.kakao.com/_BZReG/chat" target="_blank" rel="noopener">카톡 채팅창 열기 💬</a>
-          <button type="button" class="btn-secondary" onclick="toggleOrderText(true)">자동 복사가 안 되면 아래 내역을 길게 눌러 복사해 주세요</button>
+          <button type="button" class="btn-secondary" onclick="toggleOrderText(true)">자동 복사 안 될 때 · 주문 내역 직접 복사하기</button>
           <pre id="orderTextBox" style="display:none; margin:0; padding:12px; border-radius:12px; background:var(--bg); border:1px solid var(--line); font-family:inherit; font-size:12.5px; white-space:pre-wrap; word-break:keep-all; user-select:text; -webkit-user-select:text;"></pre>
         </div>
       </section>
