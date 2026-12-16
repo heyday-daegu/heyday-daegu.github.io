@@ -734,6 +734,28 @@
           📍 매장 픽업: 대구 달서구 감삼남2길 101, 1층 헤이데이
         </div>
       </section>
+
+      <!-- 5. 주문자 정보 -->
+      <section class="card">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">05</span> 주문자 정보</h2>
+          <span class="step-hint">카톡 확인용</span>
+        </div>
+        <div class="field-row">
+          <div>
+            <label class="lbl" for="custName">이름</label>
+            <input type="text" id="custName" placeholder="예: 박영은" oninput="saveAndRender()">
+          </div>
+          <div>
+            <label class="lbl" for="custPhone">전화번호</label>
+            <input type="tel" id="custPhone" placeholder="010-0000-0000" oninput="saveAndRender()">
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label class="lbl" for="custAddr">배송지 (매장 픽업 시 안 쓰셔도 돼요)</label>
+          <input type="text" id="custAddr" placeholder="택배·퀵 수령 시에만 입력 (픽업 시 생략 가능)" oninput="saveAndRender()">
+        </div>
+      </section>
     </div>
 
     <!-- Right sticky summary -->
@@ -766,7 +788,7 @@
         </div>
 
         <div class="action-stack">
-          <button type="button" class="btn-primary" style="background:#FEE500; color:#191919; border-color:#FEE500;" onclick="copyAndKakao()">1. 주문 내역 복사 + 카톡 보내기 💬</button>
+          <button type="button" id="sendKakaoBtn" class="btn-primary" style="background:#FEE500; color:#191919; border-color:#FEE500;" onclick="copyAndKakao()">1. 주문 내역 복사 + 카톡 보내기 💬</button>
           <div class="copy-notice" id="copyNotice" style="display:none;"></div>
           <a class="btn-primary" id="kakaoFallback" style="display:none; background:#FEE500; color:#191919; border-color:#FEE500;" href="https://pf.kakao.com/_BZReG/chat" target="_blank" rel="noopener">카톡 채팅창 열기 💬</a>
           <button type="button" class="btn-secondary" onclick="toggleOrderText(true)">자동 복사가 안 되면 아래 내역을 길게 눌러 복사해 주세요</button>
@@ -816,6 +838,9 @@
     document.getElementById('needTime').value = localStorage.getItem('hd_time') || '오전 (10:00~12:00)';
     document.getElementById('stickerNames').value = localStorage.getItem('hd_names') || '';
     document.getElementById('stickerDate').value = localStorage.getItem('hd_sdate') || '';
+    document.getElementById('custName').value = localStorage.getItem('hd_cname') || '';
+    document.getElementById('custPhone').value = localStorage.getItem('hd_cphone') || '';
+    document.getElementById('custAddr').value = localStorage.getItem('hd_caddr') || '';
 
     state.sticker = localStorage.getItem('hd_sticker') || 'A';
     document.getElementById('stickerMsg').value = localStorage.getItem('hd_smsg') || (state.sticker === 'A' ? DEFAULT_MSG_A : DEFAULT_MSG_B);
@@ -966,6 +991,9 @@
     localStorage.setItem('hd_names', document.getElementById('stickerNames').value);
     localStorage.setItem('hd_sdate', document.getElementById('stickerDate').value);
     localStorage.setItem('hd_smsg', document.getElementById('stickerMsg').value);
+    localStorage.setItem('hd_cname', document.getElementById('custName').value);
+    localStorage.setItem('hd_cphone', document.getElementById('custPhone').value);
+    localStorage.setItem('hd_caddr', document.getElementById('custAddr').value);
     syncUI();
   }
 
@@ -1100,6 +1128,23 @@
     const needMin23 = (qty23 > 0 && qty23 < 10);
     document.getElementById('minWarn').style.display = needMin23 ? 'block' : 'none';
 
+    const sendBtn = document.getElementById('sendKakaoBtn');
+    const isLocked = (totalQty === 0 || needMin23);
+    sendBtn.disabled = isLocked;
+    if (isLocked) {
+      sendBtn.style.background = '#E5E3DD';
+      sendBtn.style.borderColor = '#E5E3DD';
+      sendBtn.style.color = '#8A867E';
+      sendBtn.style.cursor = 'not-allowed';
+      sendBtn.textContent = totalQty === 0 ? '구성을 먼저 담아주세요' : '2·3구 합산 10개 이상부터 전송 가능';
+    } else {
+      sendBtn.style.background = '#FEE500';
+      sendBtn.style.borderColor = '#FEE500';
+      sendBtn.style.color = '#191919';
+      sendBtn.style.cursor = 'pointer';
+      sendBtn.textContent = '1. 주문 내역 복사 + 카톡 보내기 💬';
+    }
+
     document.getElementById('barMeta').textContent = `총 ${totalQty}개` + (needMin23 ? ' (2·3구 최소 10개)' : '');
     document.getElementById('barTotal').textContent = fmtWon(totalPrice);
     document.getElementById('orderTextBox').textContent = buildOrderText(totalQty, totalPrice);
@@ -1117,10 +1162,13 @@
     const sDate = document.getElementById('stickerDate').value.trim() || '생략';
     const defaultMsg = state.sticker === 'A' ? DEFAULT_MSG_A : DEFAULT_MSG_B;
     const sMsg = document.getElementById('stickerMsg').value.trim() || defaultMsg;
+    const cName = document.getElementById('custName').value.trim() || '미입력';
+    const cPhone = document.getElementById('custPhone').value.trim() || '미입력';
+    const cAddr = document.getElementById('custAddr').value.trim() || (state.deliv === 'pickup' ? '매장 픽업(생략)' : '미입력');
 
     const lines = state.cart.map((it, i) => `  ${i + 1}) ${it.size}구 ${it.qty}개 (${fmtWon(it.unitPrice * it.qty)}) - ${it.desc}`).join('\n') || '  (담긴 구성 없음)';
 
-    return `[헤이데이 답례품 주문 견적]\n• 수령일: ${needDate} (${needTime})\n• 주문 구성 (총 ${totalQty}개):\n${lines}\n• 스티커: ${state.sticker}타입 (이름: ${sNames} / 날짜: ${sDate} / 문구: ${sMsg})\n• 수령방법: ${delivLabel}\n• 총 예상금액: ${fmtWon(totalPrice)}\n• 입금계좌: 카카오뱅크 3333-37-3001540 박영은(헤이데이)`;
+    return `[헤이데이 답례품 주문 견적]\n• 주문자: ${cName} / ${cPhone}\n• 수령일: ${needDate} (${needTime})\n• 수령방법: ${delivLabel} / 주소: ${cAddr}\n• 주문 구성 (총 ${totalQty}개):\n${lines}\n• 스티커: ${state.sticker}타입 (이름: ${sNames} / 날짜: ${sDate} / 문구: ${sMsg})\n• 총 예상금액: ${fmtWon(totalPrice)}\n• 입금계좌: 카카오뱅크 3333-37-3001540 박영은(헤이데이)`;
   }
 
   const KAKAO_CHAT_URL = 'https://pf.kakao.com/_BZReG/chat';
