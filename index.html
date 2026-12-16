@@ -837,16 +837,6 @@
       if (sc) state.cart = JSON.parse(sc);
     } catch (e) {}
 
-    if (!Array.isArray(state.cart) || state.cart.length === 0) {
-      state.cart = [{
-        size: 2,
-        unitPrice: 4500,
-        qty: 10,
-        desc: '카라멜 1, 초코 1 · 크라프트(+0원) · 아이보리 쉬폰 리본'
-      }];
-      localStorage.setItem('hd_cart', JSON.stringify(state.cart));
-    }
-
     document.getElementById('needDate').addEventListener('change', saveAndRender);
     document.getElementById('needTime').addEventListener('change', saveAndRender);
     syncUI();
