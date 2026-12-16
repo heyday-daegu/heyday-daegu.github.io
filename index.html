@@ -40,6 +40,8 @@
     color: var(--ink);
     font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .wrap {
@@ -163,15 +165,16 @@
     color: var(--ink-muted);
     margin-bottom: 5px;
   }
-  input[type="date"], input[type="text"], input[type="number"], select {
+  input[type="date"], input[type="text"], input[type="tel"], input[type="number"], select {
     width: 100%;
-    padding: 11px 12px;
+    min-height: 44px;
+    padding: 10px 12px;
     border-radius: 12px;
     border: 1px solid var(--line);
     background: var(--bg);
     color: var(--ink);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 16px;
     outline: none;
   }
   input:focus, select:focus { border-color: var(--ink); }
@@ -1055,9 +1058,9 @@
         b.classList.toggle('active', b.dataset.ribbon === state.ribbon);
       });
     } else if (state.size === 5) {
-      document.getElementById('fixedFlavorWrap').innerHTML = '<strong>5구 혼합 (변경 불가)</strong><br>카라멜 · 무화과 · 땅콩 · 사과 · 초코 5가지 맛이 각 1개씩 모두 들어가요.';
+      document.getElementById('fixedFlavorWrap').innerHTML = '<strong>5구 혼합 (변경 불가)</strong><br>카라멜 · 무화과 · 땅콩 · 사과 · 초코 5가지 맛이 각 1개씩 모두 들어가요.<div style="margin-top:6px; font-size:12px; color:var(--ink-muted);">※ 5구도 아래 03단계 무료 스티커가 함께 부착돼요.</div>';
     } else {
-      document.getElementById('fixedFlavorWrap').innerHTML = '<strong>9구 혼합 (변경 불가)</strong><br>카라멜 3개 · 무화과 3개 · 땅콩 3개 구성으로 들어가요.';
+      document.getElementById('fixedFlavorWrap').innerHTML = '<strong>9구 혼합 (변경 불가)</strong><br>카라멜 3개 · 무화과 3개 · 땅콩 3개 구성으로 들어가요.<div style="margin-top:6px; font-size:12px; color:var(--ink-muted);">※ 9구도 아래 03단계 무료 스티커가 함께 부착돼요.</div>';
     }
 
     // Sticker
