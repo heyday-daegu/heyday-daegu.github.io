@@ -557,11 +557,11 @@
       <section class="card">
         <div class="step-head">
           <h2 class="step-title"><span class="step-num">01</span> 필요한 날짜</h2>
-          <span class="step-hint">수령·행사일 기준</span>
+          <span class="step-hint">택배는 받으셔야 하는 날짜 선택</span>
         </div>
         <div class="field-row">
           <div>
-            <label class="lbl" for="needDate">수령 희망일</label>
+            <label class="lbl" for="needDate">수령 희망일 (택배는 화~토만 가능)</label>
             <input type="date" id="needDate">
           </div>
           <div>
@@ -573,6 +573,9 @@
               <option value="시간 협의">시간 협의</option>
             </select>
           </div>
+        </div>
+        <div id="dateWarn" style="display:none; margin-top:8px; font-size:12px; color:var(--warn); font-weight:600; line-height:1.45;">
+          ※ 택배 출고는 월~금만 가능해 일·월요일 수령은 어렵습니다.<br>화~토요일 중에서 선택해 주세요!
         </div>
       </section>
 
@@ -1085,7 +1088,7 @@
     });
     const dn = document.getElementById('delivNote');
     if (state.deliv === 'pickup') dn.textContent = '📍 매장 픽업: 대구 달서구 감삼남2길 101, 1층 헤이데이';
-    else if (state.deliv === 'parcel') dn.textContent = '📦 택배 발송: 수령 희망일 1~2일 전 출고 (배송비 별도 안내)';
+    else if (state.deliv === 'parcel') dn.innerHTML = '📦 택배 발송: 받으셔야 하는 날짜로 지정해 주세요.<br>월~금 출고로 <strong>화~토 수령만 가능</strong>해요 (일·월 수령 불가).<br>※ 공휴일은 택배 일정에 맞춰 가능 여부를 카톡으로 말씀해 드려요.';
     else dn.textContent = '🛵 대구 퀵: 거리에 따라 퀵비 계산 후 별도 안내드려요';
 
     // Cart rendering
@@ -1128,18 +1131,29 @@
     document.getElementById('sumDeliv').textContent = delivLabel;
     document.getElementById('sumTotalQty').textContent = `${totalQty}개`;
     document.getElementById('sumTotal').textContent = fmtWon(totalPrice);
+    const needDateVal = document.getElementById('needDate').value;
+    let isBadParcelDay = false;
+    if (state.deliv === 'parcel' && needDateVal) {
+      const parts = needDateVal.split('-').map(Number);
+      const day = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+      isBadParcelDay = (day === 0 || day === 1);
+    }
+    document.getElementById('dateWarn').style.display = isBadParcelDay ? 'block' : 'none';
+
     const needMin23 = (qty23 > 0 && qty23 < 10);
     document.getElementById('minWarn').style.display = needMin23 ? 'block' : 'none';
 
     const sendBtn = document.getElementById('sendKakaoBtn');
-    const isLocked = (totalQty === 0 || needMin23);
+    const isLocked = (totalQty === 0 || needMin23 || isBadParcelDay);
     sendBtn.disabled = isLocked;
     if (isLocked) {
       sendBtn.style.background = '#E5E3DD';
       sendBtn.style.borderColor = '#E5E3DD';
       sendBtn.style.color = '#8A867E';
       sendBtn.style.cursor = 'not-allowed';
-      sendBtn.textContent = totalQty === 0 ? '구성을 먼저 담아주세요' : '2·3구 합산 10개 이상부터 전송 가능';
+      if (totalQty === 0) sendBtn.textContent = '구성을 먼저 담아주세요';
+      else if (isBadParcelDay) sendBtn.textContent = '택배는 화~토 수령일만 선택 가능해요';
+      else sendBtn.textContent = '2·3구 합산 10개 이상부터 전송 가능';
     } else {
       sendBtn.style.background = '#FEE500';
       sendBtn.style.borderColor = '#FEE500';
